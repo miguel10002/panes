@@ -1,0 +1,210 @@
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+
+.login-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 40px;
+  gap: 40px;
+}
+
+.login-brand {
+  text-align: center;
+}
+
+.brand-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.login-brand h1 {
+  font-size: 40px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  letter-spacing: 2px;
+}
+
+.login-brand p {
+  font-size: 16px;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.brand-images {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.brand-images img {
+  width: 140px;
+  height: 140px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: var(--transition);
+}
+
+.brand-images img:hover {
+  transform: translateY(-8px);
+}
+
+.login-right {
+  width: 420px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+}
+
+.login-right::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--secondary);
+}
+
+.login-box {
+  width: 100%;
+}
+
+.login-header {
+  margin-bottom: 32px;
+}
+
+.login-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.login-header p {
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.role-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.role-card {
+  padding: 16px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.role-card:hover {
+  border-color: var(--primary);
+}
+
+.role-card.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.role-card i {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.role-card span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.password-field {
+  position: relative;
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--gray-500);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.login-credentials {
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 20px 0;
+  font-size: 12px;
+  color: var(--gray-700);
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.login-credentials strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.login-credentials code {
+  background: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-left {
+    padding: 30px 20px;
+  }
+
+  .brand-images {
+    flex-wrap: wrap;
+  }
+
+  .login-right {
+    width: 100%;
+    padding: 30px 20px;
+  }
+}

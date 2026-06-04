@@ -1,0 +1,66 @@
+<div class="store-container">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <h2>ENTRE PANES</h2>
+    </div>
+    <button class="btn btn-primary" (click)="router.navigate(['/login'])">Login</button>
+  </nav>
+
+  <div class="hero">
+    <h1>Bienvenido a ENTRE PANES</h1>
+    <p>Los mejores sánguches, tacos y combos de la ciudad</p>
+  </div>
+
+  <div class="container mt-4">
+    <div class="categories">
+      <button *ngFor="let cat of categorias" 
+        (click)="filtrarCategoria(cat)"
+        [class.active]="cat === categoriaSeleccionada"
+        class="cat-btn">
+        {{ cat }}
+      </button>
+    </div>
+
+    <div class="products-grid">
+      <div *ngFor="let p of productos" class="product-card">
+        <img [src]="p.imagen" [alt]="p.nombre" class="product-img">
+        <h4>{{ p.nombre }}</h4>
+        <p>{{ p.descripcion }}</p>
+        <div class="product-footer">
+          <span class="price">S/ {{ p.precio }}</span>
+          <button (click)="agregarCarrito(p)" class="btn btn-secondary btn-sm">
+            + Carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div [class.open]="cartOpen" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Mi Carrito</h3>
+      <button (click)="cartOpen = false" class="close-btn">✕</button>
+    </div>
+    <div class="cart-items">
+      <div *ngIf="carrito.length === 0" class="empty">
+        Carrito vacío
+      </div>
+      <div *ngFor="let item of carrito" class="cart-item">
+        <span>{{ item.nombre }} x{{ item.cantidad }}</span>
+        <span>S/ {{ (item.precio * item.cantidad).toFixed(2) }}</span>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="total">
+        <strong>Total: S/ {{ getTotalCarrito().toFixed(2) }}</strong>
+      </div>
+      <button (click)="irCheckout()" class="btn btn-primary btn-block mt-2">
+        Ir a Checkout
+      </button>
+    </div>
+  </div>
+
+  <button (click)="cartOpen = true" class="cart-fab">
+    🛒 {{ carrito.length }}
+  </button>
+</div>

@@ -1,0 +1,40 @@
+<div class="container p-4">
+  <button (click)="volver()" class="btn btn-outline mb-2">← Volver</button>
+  
+  <div class="checkout-grid">
+    <div class="cart-summary card">
+      <h3>Resumen del Pedido</h3>
+      <div *ngIf="carrito.length === 0" class="empty">
+        El carrito está vacío
+      </div>
+      <div *ngFor="let item of carrito" class="cart-item-checkout">
+        <span>{{ item.nombre }} x{{ item.cantidad }}</span>
+        <span>S/ {{ (item.precio * item.cantidad).toFixed(2) }}</span>
+      </div>
+      <div class="total-checkout">
+        <strong>Total: S/ {{ total.toFixed(2) }}</strong>
+      </div>
+    </div>
+
+    <div class="payment-form card">
+      <h3>Información de Pago</h3>
+      
+      <div class="form-group">
+        <label>Método de Pago</label>
+        <select [(ngModel)]="metodo" class="form-control">
+          <option>Efectivo</option>
+          <option>Tarjeta</option>
+          <option>Yape</option>
+          <option>Plin</option>
+        </select>
+      </div>
+
+      <button 
+        (click)="confirmarPedido()" 
+        [disabled]="carrito.length === 0 || loading"
+        class="btn btn-primary btn-block mt-3">
+        {{ loading ? 'Procesando...' : 'CONFIRMAR PEDIDO' }}
+      </button>
+    </div>
+  </div>
+</div>

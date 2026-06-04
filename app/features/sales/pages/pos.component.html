@@ -1,0 +1,82 @@
+<div class="pos-container">
+  <div class="pos-header">
+    <h2>Sistema POS</h2>
+    <button (click)="logout()" class="btn btn-outline btn-sm">Logout</button>
+  </div>
+
+  <div class="pos-wrapper">
+    <!-- PRODUCTOS -->
+    <div class="pos-products">
+      <div class="categories-pos">
+        <button *ngFor="let cat of categorias"
+          (click)="filtrarCategoria(cat)"
+          [class.active]="cat === categoriaSeleccionada"
+          class="cat-btn-pos">
+          {{ cat }}
+        </button>
+      </div>
+
+      <div class="products-pos-grid">
+        <button *ngFor="let p of productos"
+          (click)="agregarProducto(p)"
+          class="pos-product-btn">
+          <div class="pos-product-name">{{ p.nombre }}</div>
+          <div class="pos-product-price">S/ {{ p.precio }}</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- CARRITO -->
+    <div class="pos-carrito">
+      <div class="carrito-header">
+        <h3>Carrito</h3>
+        <span class="carrito-count">{{ carrito.length }}</span>
+      </div>
+
+      <div class="carrito-items">
+        <div *ngIf="carrito.length === 0" class="empty-carrito">
+          Sin productos
+        </div>
+
+        <div *ngFor="let item of carrito" class="carrito-item-pos">
+          <div class="item-info">
+            <span class="item-name">{{ item.nombre }}</span>
+            <span class="item-price">S/ {{ (item.precio * item.cantidad).toFixed(2) }}</span>
+          </div>
+          <div class="item-qty-pos">
+            <button (click)="cambiarCantidad(item.id, item.cantidad - 1)">−</button>
+            <span>{{ item.cantidad }}</span>
+            <button (click)="cambiarCantidad(item.id, item.cantidad + 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carrito-footer">
+        <div class="form-group">
+          <label>Descuento %</label>
+          <input type="number" [(ngModel)]="descuento" (change)="calcularTotal()" class="form-control" min="0" max="100">
+        </div>
+
+        <div class="form-group">
+          <label>Método</label>
+          <select [(ngModel)]="metodo" class="form-control">
+            <option>Efectivo</option>
+            <option>Tarjeta</option>
+            <option>Yape</option>
+            <option>Plin</option>
+          </select>
+        </div>
+
+        <div class="total-pos">S/ {{ total.toFixed(2) }}</div>
+
+        <button (click)="cobrar()" [disabled]="carrito.length === 0 || loading" class="btn btn-primary btn-block">
+          COBRAR
+        </button>
+
+        <button (click)="limpiar()" [disabled]="carrito.length === 0" class="btn btn-outline btn-block mt-2">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

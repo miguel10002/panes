@@ -1,0 +1,48 @@
+<div class="page-header">
+  <div class="header-title">
+    <h1><i class="material-icons">inventory_2</i> Inventario</h1>
+    <p>Control de insumos y existencias</p>
+  </div>
+  <div class="header-stats">
+    <div class="stat-card">
+      <div class="stat-value">{{ insumos.length }}</div>
+      <div class="stat-label">Productos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">S/ {{ totalValor | number: '1.2-2' }}</div>
+      <div class="stat-label">Valor Total</div>
+    </div>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Unidad</th>
+          <th>Costo Unitario</th>
+          <th>Valor Total</th>
+          <th>Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let insumo of insumos">
+          <td><strong>{{ insumo.nombre }}</strong></td>
+          <td>{{ insumo.cantidad | number: '1.2-1' }}</td>
+          <td>{{ insumo.unidad }}</td>
+          <td>S/ {{ insumo.costo | number: '1.2-2' }}</td>
+          <td><strong>S/ {{ (insumo.cantidad * insumo.costo) | number: '1.2-2' }}</strong></td>
+          <td>
+            <span class="badge stock-badge" [ngClass]="'stock-' + getEstadoStock(insumo.cantidad)">
+              {{ getEstadoStock(insumo.cantidad) === 'sufficient' ? '✓ Suficiente' : 
+                 getEstadoStock(insumo.cantidad) === 'warning' ? '⚠ Bajo' : '✗ Crítico' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

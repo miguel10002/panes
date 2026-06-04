@@ -1,0 +1,79 @@
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+    <div class="sidebar-logo">
+      <img src="assets/images/logo.png" alt="Entre Panes">
+      <span>Entre Panes</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Principal</div>
+      <div class="nav-item" (click)="navigate('dashboard')">
+        <i class="material-icons">dashboard</i><span>Dashboard</span>
+      </div>
+      <div class="nav-item" (click)="navigate('ventas')">
+        <i class="material-icons">receipt_long</i><span>Ventas</span>
+      </div>
+      <div class="nav-item" (click)="navigate('caja')">
+        <i class="material-icons">point_of_sale</i><span>Cierre de Caja</span>
+      </div>
+
+      <div class="nav-section-title">Gestión</div>
+      <div class="nav-item" (click)="navigate('inventario')">
+        <i class="material-icons">inventory_2</i><span>Inventario</span>
+      </div>
+      <div class="nav-item" (click)="navigate('compras')">
+        <i class="material-icons">shopping_cart</i><span>Compras</span>
+      </div>
+      <div class="nav-item" (click)="navigate('proveedores')">
+        <i class="material-icons">local_shipping</i><span>Proveedores</span>
+      </div>
+
+      <div class="nav-section-title">Sistema</div>
+      <div class="nav-item" (click)="navigate('administracion')">
+        <i class="material-icons">manage_accounts</i><span>Administración</span>
+      </div>
+      <div class="nav-item" (click)="navigate('reportes')">
+        <i class="material-icons">bar_chart</i><span>Reportes</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user" (click)="logout()">
+        <div class="user-avatar">{{ usuarioActual?.nombre?.charAt(0) | uppercase }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ usuarioActual?.nombre }}</div>
+          <div class="user-role">Administrador</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main" [class.expanded]="sidebarCollapsed">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" (click)="toggleSidebar()">
+          <i class="material-icons">menu</i>
+        </button>
+        <div>
+          <div class="page-title">Dashboard</div>
+          <div class="page-subtitle">Bienvenido al panel administrativo</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date">{{ 'now' | date: 'short' }}</span>
+        <button class="notification-btn">
+          <i class="material-icons">notifications</i>
+          <span class="notif-badge">3</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

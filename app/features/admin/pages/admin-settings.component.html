@@ -1,0 +1,32 @@
+<div class="admin-container">
+  <div class="admin-sidebar">
+    <h2 class="admin-logo">ENTRE PANES</h2>
+    <nav class="admin-nav">
+      <button (click)="router.navigate(['/admin/dashboard'])" class="nav-link">
+        📊 Dashboard
+      </button>
+      <button (click)="router.navigate(['/admin/inventory'])" class="nav-link">
+        📦 Inventario
+      </button>
+      <button (click)="router.navigate(['/admin/sales'])" class="nav-link">
+        💰 Ventas
+      </button>
+      <button (click)="router.navigate(['/admin'])" class="nav-link active">
+        ⚙️ Configuración
+      </button>
+    </nav>
+    <button (click)="logout()" class="btn btn-danger btn-block mt-4">
+      Logout
+    </button>
+  </div>
+
+  <div class="admin-content">
+    <h1>Configuración del Sistema</h1>
+    <div class="card mt-3">
+      <h3>Información de la Tienda</h3>
+      <p><strong>Nombre:</strong> Entre Panes</p>
+      <p><strong>Versión:</strong> 1.0.0</p>
+      <p><strong>Estado:</strong> Activo</p>
+    </div>
+  </div>
+</div>

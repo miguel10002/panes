@@ -1,0 +1,43 @@
+<div class="page-header">
+  <div class="header-title">
+    <h1><i class="material-icons">point_of_sale</i> Cierre de Caja</h1>
+    <p>Conciliación del efectivo al final del día</p>
+  </div>
+  <div class="estado-badge" [ngClass]="estado === 'Abierta' ? 'badge-warning' : 'badge-success'">
+    {{ estado }}
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="form-container">
+    <div class="form-section">
+      <h2>Resumen de Caja</h2>
+      
+      <div class="form-group">
+        <label>Efectivo Esperado</label>
+        <div class="form-value">S/ {{ efectivoEsperado | number: '1.2-2' }}</div>
+      </div>
+
+      <div class="form-group">
+        <label>Efectivo Registrado</label>
+        <input type="number" class="form-control" [(ngModel)]="efectivoRegistrado" step="0.01">
+      </div>
+
+      <div class="form-group highlight" [ngClass]="diferencia > 0 ? 'warning' : 'success'">
+        <label>Diferencia</label>
+        <div class="form-value" [ngClass]="diferencia > 0 ? 'text-warning' : 'text-success'">
+          S/ {{ diferencia | number: '1.2-2' }}
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-secondary" (click)="requerirAjuste()" *ngIf="diferencia !== 0">
+          <i class="material-icons">edit</i> Registrar Ajuste
+        </button>
+        <button class="btn btn-primary" (click)="cerrarCaja()" [disabled]="estado === 'Cerrada'">
+          <i class="material-icons">check</i> Cerrar Caja
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

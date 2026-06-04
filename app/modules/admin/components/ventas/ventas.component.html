@@ -1,0 +1,51 @@
+<div class="page-header">
+  <div class="header-title">
+    <h1><i class="material-icons">receipt_long</i> Registro de Ventas</h1>
+    <p>Historial de todas las transacciones del día</p>
+  </div>
+  <div class="header-stats">
+    <div class="stat-card">
+      <div class="stat-value">S/ {{ totalVentas | number: '1.2-2' }}</div>
+      <div class="stat-label">Total Vendido</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ totalTickets }}</div>
+      <div class="stat-label">Tickets</div>
+    </div>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Ticket</th>
+          <th>Hora</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Método</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let venta of ventasHoy">
+          <td><strong>{{ venta.ticket }}</strong></td>
+          <td>{{ venta.hora }}</td>
+          <td>{{ venta.items }}</td>
+          <td><strong>S/ {{ venta.total | number: '1.2-2' }}</strong></td>
+          <td>
+            <span class="badge" [ngClass]="venta.metodo === 'Efectivo' ? 'badge-primary' : venta.metodo === 'Tarjeta' ? 'badge-info' : 'badge-warning'">
+              {{ venta.metodo }}
+            </span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="getEstadoClass(venta.estado)">
+              {{ venta.estado }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

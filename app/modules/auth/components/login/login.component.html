@@ -1,0 +1,72 @@
+<div class="login-container">
+  <div class="login-left">
+    <div class="login-brand">
+      <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
+      <h1>Entre Panes</h1>
+      <p>Sistema POS</p>
+    </div>
+
+    <div class="brand-images">
+      <img src="assets/images/Sanguche_Pollo.png" alt="Sánguche">
+      <img src="assets/images/Tacos_Carne.png" alt="Tacos">
+      <img src="assets/images/Enchiladas.png" alt="Enchiladas">
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-header">
+        <h2>Bienvenido</h2>
+        <p>Selecciona tu perfil e inicia sesión</p>
+      </div>
+
+      <div class="role-selector">
+        <div [class.active]="selectedRole === 'admin'" (click)="selectRole('admin')" class="role-card">
+          <i class="material-icons">admin_panel_settings</i>
+          <span>Administrador</span>
+        </div>
+        <div [class.active]="selectedRole === 'cajero'" (click)="selectRole('cajero')" class="role-card">
+          <i class="material-icons">point_of_sale</i>
+          <span>Cajero</span>
+        </div>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="doLogin()">
+        <div *ngIf="errorMsg" class="alert alert-danger">
+          <i class="material-icons">error</i>
+          {{ errorMsg }}
+        </div>
+
+        <div class="form-group">
+          <label>Usuario</label>
+          <input type="text" class="form-control" formControlName="usuario" placeholder="admin">
+        </div>
+
+        <div class="form-group">
+          <label>PIN</label>
+          <div class="password-field">
+            <input [type]="showPassword ? 'text' : 'password'" class="form-control" formControlName="pin" placeholder="1234">
+            <button type="button" (click)="togglePassword()" class="toggle-btn">
+              <i class="material-icons">{{ showPassword ? 'visibility_off' : 'visibility' }}</i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" [disabled]="loading" style="width: 100%;">
+          <span *ngIf="!loading"><i class="material-icons">login</i> Ingresar</span>
+          <span *ngIf="loading" class="spinner"></span>
+        </button>
+      </form>
+
+      <div class="login-credentials">
+        <strong>Credenciales demo:</strong>
+        <p><code>Admin:</code> admin / 1234</p>
+        <p><code>Cajero:</code> cajero1 / 4321</p>
+      </div>
+
+      <button type="button" (click)="router.navigate(['/tienda'])" class="btn btn-outline" style="width: 100%; margin-top: 16px;">
+        Ver menú público
+      </button>
+    </div>
+  </div>
+</div>

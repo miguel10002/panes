@@ -1,0 +1,301 @@
+<div style="padding: 24px; max-width: 1280px; margin: 0 auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2 style="font-size: 28px; font-weight: 800; margin: 0;">Reportes del Sistema</h2>
+    <button class="btn btn-primary" (click)="exportarCSV()">
+      <i class="material-icons">download</i> Descargar CSV
+    </button>
+  </div>
+
+  <!-- ESTADÍSTICAS -->
+  <div class="stats-grid" style="margin-bottom: 32px;">
+    <div *ngFor="let stat of estadisticas" class="stat-card">
+      <div class="stat-icon" [style.background]="getColorEstadistica(stat.color) + '20'" [style.color]="getColorEstadistica(stat.color)">
+        <i class="material-icons">{{ stat.icono }}</i>
+      </div>
+      <div>
+        <div class="stat-value">{{ stat.valor }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="card" style="margin-bottom: 24px;">
+    <div class="card-header">
+      <h3>Filtros de Búsqueda</h3>
+    </div>
+    <div class="card-body" style="padding: 16px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+      <div>
+        <label>Método de Pago</label>
+        <select [(ngModel)]="filtroMetodo" class="form-control">
+          <option value="">Todos</option>
+          <option *ngFor="let metodo of metodos" [value]="metodo">{{ metodo }}</option>
+        </select>
+      </div>
+      <div>
+        <label>Estado</label>
+        <select [(ngModel)]="filtroEstado" class="form-control">
+          <option value="">Todos</option>
+          <option *ngFor="let estado of estados" [value]="estado">{{ estado }}</option>
+        </select>
+      </div>
+      <div style="display: flex; align-items: flex-end;">
+        <button class="btn btn-secondary" (click)="limpiarFiltros()" style="width: 100%;">
+          <i class="material-icons">clear</i> Limpiar Filtros
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMEN POR MÉTODO Y ESTADO -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px;">
+    <div class="summary-card">
+      <h4>Por Método de Pago</h4>
+      <div *ngFor="let metodo of metodos" style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span>{{ metodo }}:</span>
+        <strong>S/ {{ getTotalMetodo(metodo) | number: '1.2-2' }}</strong>
+      </div>
+    </div>
+    <div class="summary-card">
+      <h4>Por Estado</h4>
+      <div *ngFor="let estado of estados" style="display: flex; justify-content: space-between; margin-bottom: 8px; align-items: center;">
+        <span>{{ estado }}:</span>
+        <span class="badge" [class]="estado === 'Completada' ? 'badge-success' : 'badge-danger'">
+          {{ getTotalEstado(estado) }} tickets
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA DE VENTAS -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Detalle de Ventas ({{ ventasFiltradas.length }} registros)</h3>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Ticket</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Total</th>
+            <th>Método</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let venta of ventasFiltradas">
+            <td style="font-weight: 600;">{{ venta.ticket }}</td>
+            <td>{{ venta.fecha }}</td>
+            <td>{{ venta.hora }}</td>
+            <td style="font-weight: 600;">S/ {{ venta.total | number: '1.2-2' }}</td>
+            <td>
+              <span class="badge" [class]="'badge-' + (venta.metodo === 'Efectivo' ? 'success' : venta.metodo === 'Tarjeta' ? 'info' : 'warning')">
+                {{ venta.metodo }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [class]="venta.estado === 'Completada' ? 'badge-success' : 'badge-danger'">
+                {{ venta.estado }}
+              </span>
+            </td>
+          </tr>
+          <tr *ngIf="ventasFiltradas.length === 0">
+            <td colspan="6" style="text-align: center; padding: 32px; color: #718096;">
+              No hay ventas que coincidan con los filtros aplicados
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: #667eea;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #5568d3;
+}
+
+.btn-secondary {
+  background: #cbd5e0;
+  color: #2d3748;
+}
+
+.btn-secondary:hover {
+  background: #a0aec0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #2d3748;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #718096;
+  margin-top: 4px;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.summary-card h4 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table thead th {
+  background: #f7fafc;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #2d3748;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.data-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.data-table tbody tr:hover {
+  background: #f7fafc;
+}
+
+.badge {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-success {
+  background: #48bb78;
+  color: white;
+}
+
+.badge-danger {
+  background: #f56565;
+  color: white;
+}
+
+.badge-info {
+  background: #4299e1;
+  color: white;
+}
+
+.badge-warning {
+  background: #ed8936;
+  color: white;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #2d3748;
+  font-size: 14px;
+}
+</style>

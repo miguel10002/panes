@@ -1,0 +1,36 @@
+<div class="container p-4">
+  <h1>Dashboard Administrativo</h1>
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h4>Total Ventas</h4>
+      <p class="stat-value">S/ {{ totalVentas.toFixed(2) }}</p>
+    </div>
+    <div class="stat-card">
+      <h4>Tickets</h4>
+      <p class="stat-value">{{ totalTickets }}</p>
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <h3>Últimas Ventas</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Ticket</th>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of ventas.slice(-5)">
+          <td>{{ v.ticket }}</td>
+          <td>{{ v.fecha }}</td>
+          <td>S/ {{ v.total.toFixed(2) }}</td>
+          <td><span class="badge badge-success">{{ v.estado }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

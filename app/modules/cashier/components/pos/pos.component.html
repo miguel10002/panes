@@ -1,0 +1,164 @@
+<div class="pos-wrapper">
+  <!-- LADO IZQUIERDO - PRODUCTOS -->
+  <div class="pos-products-section">
+    <!-- Categorías -->
+    <div class="categories-bar">
+      <button *ngFor="let cat of categorias" 
+        (click)="filtrarCategoria(cat)"
+        [class.active]="cat === categoriaSeleccionada"
+        class="cat-btn">
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- Grid de productos -->
+    <div class="products-grid">
+      <button *ngFor="let p of productos"
+        (click)="agregarAlCarrito(p)"
+        class="product-btn"
+        [title]="p.desc">
+        <div class="product-img">
+          <img [src]="p.img" [alt]="p.nombre">
+        </div>
+        <div class="product-name">{{ p.nombre }}</div>
+        <div class="product-price">S/ {{ p.precio | number: '1.2-2' }}</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- LADO DERECHO - CARRITO Y COBRO -->
+  <div class="pos-cart-section">
+    <!-- Header del carrito -->
+    <div class="cart-header">
+      <h3><i class="material-icons">shopping_cart</i> CARRITO</h3>
+      <span class="item-count">{{ carrito.length }} items</span>
+    </div>
+
+    <!-- Items del carrito -->
+    <div class="cart-items">
+      <div *ngIf="carrito.length === 0" class="empty-cart">
+        <i class="material-icons">shopping_cart</i>
+        <p>Carrito vacío</p>
+        <small>Selecciona productos para comenzar</small>
+      </div>
+
+      <div *ngFor="let item of carrito" class="cart-item">
+        <img [src]="item.img" [alt]="item.nombre">
+        <div class="item-details">
+          <div class="item-name">{{ item.nombre }}</div>
+          <div class="item-price">S/ {{ item.precio | number: '1.2-2' }}</div>
+        </div>
+        <div class="item-controls">
+          <button (click)="cambiarCarritoQty(item.id, item.qty - 1)" class="qty-btn">−</button>
+          <input type="number" [(ngModel)]="item.qty" 
+            (change)="cambiarCarritoQty(item.id, item.qty)"
+            min="0" class="qty-input">
+          <button (click)="cambiarCarritoQty(item.id, item.qty + 1)" class="qty-btn">+</button>
+        </div>
+        <div class="item-subtotal">
+          S/ {{ (item.precio * item.qty) | number: '1.2-2' }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer del carrito con totales -->
+    <div class="cart-footer">
+      <div class="discount-section">
+        <label>Descuento %</label>
+        <input type="number" [(ngModel)]="descuento" min="0" max="100" class="discount-input">
+      </div>
+
+      <div class="total-section">
+        <div class="total-line">
+          <span>Subtotal</span>
+          <span>S/ {{ getTotalCarrito() | number: '1.2-2' }}</span>
+        </div>
+        <div *ngIf="descuento > 0" class="total-line discount-line">
+          <span>Descuento</span>
+          <span>-S/ {{ (getTotalCarrito() * (descuento / 100)) | number: '1.2-2' }}</span>
+        </div>
+        <div class="total-line final-total">
+          <span>TOTAL</span>
+          <span>S/ {{ getTotalConDescuento() | number: '1.2-2' }}</span>
+        </div>
+      </div>
+
+      <!-- Métodos de pago -->
+      <div class="payment-methods">
+        <button *ngFor="let method of metodosPago"
+          (click)="metodoSeleccionado = method"
+          [class.active]="metodoSeleccionado === method"
+          class="method-btn">
+          {{ method }}
+        </button>
+      </div>
+
+      <!-- Botones de acción -->
+      <button (click)="cobrar()" 
+        [disabled]="carrito.length === 0 || procesando"
+        class="btn btn-primary btn-lg pos-cobrar-btn">
+        <i class="material-icons">point_of_sale</i>
+        COBRAR
+      </button>
+
+      <button (click)="limpiarCart()" 
+        [disabled]="carrito.length === 0"
+        class="btn btn-outline pos-cancel-btn">
+        CANCELAR
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div *ngIf="showModal" class="modal-overlay" (click)="cerrarModal()"></div>
+  <div *ngIf="showModal" class="modal-pos">
+    <div class="modal-header">
+      <h3><i class="material-icons">check_circle</i> Confirmar Venta</h3>
+      <button (click)="cerrarModal()" class="modal-close">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div *ngIf="!ventaRegistrada">
+        <div class="modal-total">
+          <div>Total a cobrar</div>
+          <div class="amount">S/ {{ getTotalConDescuento() | number: '1.2-2' }}</div>
+        </div>
+
+        <div class="modal-method">
+          <strong>Método de pago:</strong> {{ metodoSeleccionado }}
+        </div>
+
+        <div class="modal-items">
+          <strong>{{ carrito.length }} producto{{ carrito.length !== 1 ? 's' : '' }}</strong>
+        </div>
+      </div>
+
+      <div *ngIf="ventaRegistrada" class="success-message">
+        <i class="material-icons">task_alt</i>
+        <h4>¡Venta Registrada!</h4>
+        <p>Ticket: <strong>{{ ultimoTicket }}</strong></p>
+        <p>{{ getTotalConDescuento() | currency: 'S/ ' }}</p>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button *ngIf="!ventaRegistrada"
+        (click)="cerrarModal()"
+        class="btn btn-outline">
+        Cancelar
+      </button>
+      <button *ngIf="!ventaRegistrada"
+        (click)="confirmarCobro()"
+        [disabled]="procesando"
+        class="btn btn-primary">
+        <span *ngIf="!procesando"><i class="material-icons">done</i> Confirmar</span>
+        <span *ngIf="procesando" class="spinner"></span>
+      </button>
+      <button *ngIf="ventaRegistrada"
+        (click)="cerrarModal()"
+        class="btn btn-primary">
+        Siguiente Venta
+      </button>
+    </div>
+  </div>
+</div>

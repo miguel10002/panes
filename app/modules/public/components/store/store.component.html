@@ -1,0 +1,104 @@
+<div class="store-page">
+  <!-- Navbar -->
+  <nav class="store-navbar">
+    <div class="navbar-left">
+      <img src="assets/images/logo.png" alt="Logo" class="navbar-logo">
+      <span class="navbar-brand">Entre Panes</span>
+    </div>
+
+    <div class="navbar-right">
+      <button class="btn btn-primary btn-sm" (click)="irALogin()">
+        <i class="material-icons">login</i> Admin
+      </button>
+      <button class="btn btn-secondary btn-sm" (click)="toggleCarrito()" style="position: relative;">
+        <i class="material-icons">shopping_cart</i>
+        <span *ngIf="getCartQty() > 0" class="cart-badge">{{ getCartQty() }}</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>LO MEJOR EN PANES</h1>
+      <p>Sánguches, tacos, enchiladas y más</p>
+      <button class="btn btn-secondary btn-lg">
+        <i class="material-icons">restaurant_menu</i> VER MENÚ
+      </button>
+    </div>
+    <div class="hero-images">
+      <img src="assets/images/Sanguche_Pollo.png" alt="Sánguche">
+      <img src="assets/images/Tacos_Carne.png" alt="Tacos">
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="categories">
+    <button *ngFor="let cat of categorias" (click)="filtrarCategoria(cat)" 
+      [class.active]="cat === categoriaSeleccionada" class="cat-btn">
+      {{ cat }}
+    </button>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-section">
+    <div class="products-grid">
+      <div *ngFor="let p of productos" class="product-card">
+        <div class="product-image">
+          <img [src]="p.img" [alt]="p.nombre">
+        </div>
+        <div class="product-body">
+          <h3>{{ p.nombre }}</h3>
+          <p>{{ p.desc }}</p>
+          <div class="product-footer">
+            <span class="price">S/ {{ p.precio | number: '1.2-2' }}</span>
+            <button class="btn btn-secondary btn-sm" (click)="agregarAlCarrito(p)">
+              <i class="material-icons">add</i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Overlay & Drawer -->
+  <div *ngIf="cartOpen" class="cart-overlay" (click)="toggleCarrito()"></div>
+  <div class="cart-drawer" [class.open]="cartOpen">
+    <div class="cart-header">
+      <h3><i class="material-icons">shopping_cart</i> Mi Pedido</h3>
+      <button class="btn btn-ghost" (click)="toggleCarrito()">✕</button>
+    </div>
+
+    <div class="cart-body">
+      <div *ngIf="(dataService.getCarrito$() | async) as carrito">
+        <div *ngIf="carrito.length === 0" class="empty-cart">
+          <i class="material-icons">shopping_cart</i>
+          <p>Tu carrito está vacío</p>
+        </div>
+
+        <div *ngFor="let item of carrito" class="cart-item">
+          <img [src]="item.img" [alt]="item.nombre">
+          <div class="item-info">
+            <div class="item-name">{{ item.nombre }}</div>
+            <div class="item-price">S/ {{ item.precio | number: '1.2-2' }}</div>
+          </div>
+          <div class="item-qty">
+            <button (click)="cambiarCarritoQty(item.id, item.qty - 1)">−</button>
+            <span>{{ item.qty }}</span>
+            <button (click)="cambiarCarritoQty(item.id, item.qty + 1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="total-amount">S/ {{ getTotalCarrito() | number: '1.2-2' }}</span>
+      </div>
+      <button class="btn btn-primary btn-lg" (click)="confirmarPedido()" style="width: 100%;">
+        <i class="material-icons">check</i> Confirmar Pedido
+      </button>
+    </div>
+  </div>
+</div>

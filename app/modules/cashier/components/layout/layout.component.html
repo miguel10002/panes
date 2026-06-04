@@ -1,0 +1,52 @@
+<div class="admin-layout">
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+    <div class="sidebar-logo">
+      <img src="assets/images/logo.png" alt="Entre Panes">
+      <span>Entre Panes</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Cajero</div>
+      <div class="nav-item" (click)="navigate('dashboard')">
+        <i class="material-icons">dashboard</i><span>Dashboard</span>
+      </div>
+      <div class="nav-item" (click)="navigate('pos')">
+        <i class="material-icons">point_of_sale</i><span>Ventas / POS</span>
+      </div>
+      <div class="nav-item" (click)="navigate('caja')">
+        <i class="material-icons">lock</i><span>Cierre de Caja</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user" (click)="logout()">
+        <div class="user-avatar">{{ usuarioActual?.nombre?.charAt(0) | uppercase }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ usuarioActual?.nombre }}</div>
+          <div class="user-role">Cajero</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main" [class.expanded]="sidebarCollapsed">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" (click)="toggleSidebar()">
+          <i class="material-icons">menu</i>
+        </button>
+        <div>
+          <div class="page-title">Panel del Cajero</div>
+          <div class="page-subtitle">Sistema POS - Registra ventas</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date">{{ 'now' | date: 'short' }}</span>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

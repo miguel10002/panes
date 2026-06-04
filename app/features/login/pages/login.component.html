@@ -1,0 +1,86 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="login-brand">
+      <h1>ENTRE PANES</h1>
+      <p>Sistema POS Profesional</p>
+    </div>
+
+    <div class="login-features">
+      <div class="feature">
+        <span class="icon">📊</span>
+        <h4>Gestión Completa</h4>
+        <p>Control total de ventas e inventario</p>
+      </div>
+      <div class="feature">
+        <span class="icon">💳</span>
+        <h4>Múltiples Pagos</h4>
+        <p>Efectivo, tarjeta, Yape, Plin</p>
+      </div>
+      <div class="feature">
+        <span class="icon">📱</span>
+        <h4>100% Responsive</h4>
+        <p>Funciona en cualquier dispositivo</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+      <h2>Bienvenido</h2>
+      <p>Inicia sesión en tu cuenta</p>
+
+      <div *ngIf="errorMsg" class="alert-error">{{ errorMsg }}</div>
+
+      <form (ngSubmit)="login()">
+        <div class="form-group">
+          <label>Usuario</label>
+          <input type="text" class="form-control" [(ngModel)]="usuario" name="usuario" placeholder="admin">
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña</label>
+          <div class="input-with-icon">
+            <input 
+              [type]="showPassword ? 'text' : 'password'" 
+              class="form-control" 
+              [(ngModel)]="password" 
+              name="password"
+              placeholder="••••">
+            <button type="button" (click)="togglePassword()" class="toggle-btn">
+              {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="role-selector">
+          <button 
+            type="button"
+            (click)="selectedRole = 'admin'"
+            [class.active]="selectedRole === 'admin'"
+            class="role-btn">
+            👤 Admin
+          </button>
+          <button 
+            type="button"
+            (click)="selectedRole = 'cajero'"
+            [class.active]="selectedRole === 'cajero'"
+            class="role-btn">
+            💰 Cajero
+          </button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+          {{ loading ? 'Ingresando...' : 'INGRESAR' }}
+        </button>
+      </form>
+
+      <div class="credentials-demo">
+        <p><strong>Demo:</strong> admin / 1234</p>
+      </div>
+
+      <button type="button" (click)="router.navigate(['/tienda'])" class="btn btn-outline btn-block mt-2">
+        Ver tienda pública
+      </button>
+    </div>
+  </div>
+</div>
